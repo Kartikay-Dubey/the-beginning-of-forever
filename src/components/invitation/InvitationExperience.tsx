@@ -17,12 +17,10 @@ import {
   SectionTransitionOrnament,
 } from "@/components/artwork/Monogram";
 import { GateOpeningIntro } from "@/components/invitation/GateOpeningIntro";
-import { MusicToggle } from "@/components/ui/MusicToggle";
 import { playHeroReveal, setupHeroParallax, setupScrollScenes } from "@/components/motion/InvitationMotion";
 
 export function InvitationExperience() {
   const [copied, setCopied] = useState(false);
-  const [musicPlaying, setMusicPlaying] = useState(false);
   const shellRef = useRef<HTMLDivElement>(null);
   const heroArtRef = useRef<HTMLDivElement>(null);
   const heroCtxRef = useRef<gsap.Context | null>(null);
@@ -35,11 +33,7 @@ export function InvitationExperience() {
     audio.volume = 0.45;
     audioRef.current = audio;
 
-    const handleEnded = () => setMusicPlaying(false);
-    audio.addEventListener("ended", handleEnded);
-
     return () => {
-      audio.removeEventListener("ended", handleEnded);
       audio.pause();
       audio.src = "";
       audioRef.current = null;
@@ -49,24 +43,7 @@ export function InvitationExperience() {
   const startMusic = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || !audio.paused) return;
-    void audio
-      .play()
-      .then(() => setMusicPlaying(true))
-      .catch(() => setMusicPlaying(false));
-  }, []);
-
-  const toggleMusic = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (!audio.paused) {
-      audio.pause();
-      setMusicPlaying(false);
-      return;
-    }
-    void audio
-      .play()
-      .then(() => setMusicPlaying(true))
-      .catch(() => setMusicPlaying(false));
+    void audio.play().catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -213,7 +190,6 @@ export function InvitationExperience() {
       </footer>
     </div>
 
-    <MusicToggle playing={musicPlaying} onToggle={toggleMusic} />
     <GateOpeningIntro shellRef={shellRef} onUserInteract={startMusic} onOpened={handleGateOpened} />
   </main>;
 }

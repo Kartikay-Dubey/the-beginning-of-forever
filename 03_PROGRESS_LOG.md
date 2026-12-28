@@ -84,6 +84,55 @@ already been installed.
 
 ## Entries
 
+### Entry 021 — Mobile-first layout fixes across gate/hero/details and removal of MusicToggle button
+
+**Date:** 29 December 2026  
+**Time:** 00:37 IST (UTC+05:30)  
+**Phase:** Phase 5 — Mobile responsiveness polish & UI cleanup  
+**Status:** Implemented; `npx tsc --noEmit` passed.
+
+**Added**
+- `overflow-x: clip` on `html` and `body` in `src/app/globals.css` to prevent any mobile horizontal scroll.
+
+**Changed**
+- Fixed mobile CSS overrides in `src/app/globals.css` (`<= 640px` and `<= 380px`):
+  - Removed duplicate `.hero-date { font-size: 9px; }` override and `@media (max-width: 380px)` `.hero-names { font-size: 18px; }` override that were shrinking mobile typography.
+  - Hid overlapping `.hero-corner` on phones (keeping `.shell-corner`), tucked `.hero-garlands` (`inset: 6px 14px auto; width: 19px`), and aligned `.hero-sprig` inside `.hero-art` bounds.
+  - Stacked `.details-actions` full-width (`min-height: 44px`) on mobile for comfortable touch targets.
+  - Tightened mobile `.gate-stage` (`gap: 6px`, `.gate-diya-lamp { width: 28px }`, `.royal-gate { width: min(68vw, 260px); min-width: 0 }`, `.gate-prompt { font-size: 14px; white-space: nowrap }`).
+- Kept background audio (`startMusic` on gate interaction) in `src/components/invitation/InvitationExperience.tsx` without rendering a floating button.
+
+**Removed**
+- `src/components/ui/MusicToggle.tsx` and `.music-toggle*` CSS rules.
+
+**Decisions**
+- Retained automatic background audio triggered by the guest's gate interaction while removing the floating `Music on / off` button per user request.
+
+**Files added**
+- None.
+
+**Files changed**
+- `src/components/invitation/InvitationExperience.tsx`
+- `src/app/globals.css`
+- `03_PROGRESS_LOG.md`
+
+**Files removed**
+- `src/components/ui/MusicToggle.tsx`
+
+**Dependencies added/removed**
+- None.
+
+**Tests / build**
+- Command: `npx tsc --noEmit` -> Passed (exit code `0`).
+
+**Known issues / blockers**
+- Push to GitHub to trigger Vercel redeployment on `the-beginning-of-forever-five.vercel.app`.
+
+**Next**
+- Commit and push changes to GitHub (`git add . && git commit -m "Fix mobile layout & remove music toggle" && git push`) so Vercel deploys the mobile-polished build.
+
+**Approval:** Requested by user and implemented.
+
 ### Entry 020 — Standing Palace Diya side lamps, pointer parallax, and poetic gate prompt
 
 **Date:** 29 December 2026  
