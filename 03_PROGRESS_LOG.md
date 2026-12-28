@@ -84,6 +84,48 @@ already been installed.
 
 ## Entries
 
+### Entry 023 — Unified centered mobile text alignment across Hero, Invitation Message, and Event Details
+
+**Date:** 29 December 2026  
+**Time:** 00:53 IST (UTC+05:30)  
+**Phase:** Phase 5 — Mobile typographic alignment polish  
+**Status:** Implemented; `npx tsc --noEmit` passed.
+
+**Added**
+- Unified central editorial axis (`text-align: center`, centered flex containers) across all mobile sections (`<= 640px`) in `src/app/globals.css`.
+
+**Changed**
+- Hero mobile (`<= 640px`): centered `.hero-copy`, `.hero-names` (`padding-left: 0` on `.hero-name-pair`), `.event-kind`, `.hero-meta-strip`, and `.hero-actions` directly above the centered couple portrait.
+- Invitation Message mobile (`<= 640px`): centered `.message-mark` (`margin-left: 0` on second line, centered `.floral-sprig` beneath), `.message-copy`, `.divider`, and stacked `.message-signoff` (`With love` / `Kratarth & Shreya`).
+- Event Details mobile (`<= 640px`): centered `.details-heading`, `.event-fact`, `.event-address`, and `.detail-note` to flow seamlessly with the centered `26 February 2027` arch and `.closing-section`.
+
+**Removed**
+- Asymmetric left/staggered mobile text offsets that clashed with centered illustrations and arches on narrow phone screens.
+
+**Decisions**
+- Kept the desktop editorial two-column left-aligned composition intact while unifying mobile (`<= 640px`) along a single symmetrical center axis.
+
+**Files added**
+- None.
+
+**Files changed**
+- `src/app/globals.css`
+- `03_PROGRESS_LOG.md`
+
+**Dependencies added/removed**
+- None.
+
+**Tests / build**
+- Command: `npx tsc --noEmit` -> Passed (exit code `0`).
+
+**Known issues / blockers**
+- Push to GitHub to update live Vercel deployment (`https://the-beginning-of-forever-five.vercel.app`).
+
+**Next**
+- Commit and push changes to GitHub (`git add . && git commit -m "Align mobile typography" && git push`).
+
+**Approval:** Requested by user and implemented.
+
 ### Entry 022 — Mobile typography positioning & arch/lantern framing fixes
 
 **Date:** 29 December 2026  
