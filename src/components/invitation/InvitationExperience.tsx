@@ -1,0 +1,219 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
+import { CalendarDays, Check, Copy, MapPin } from "lucide-react";
+import { event, weekday } from "@/config/event";
+import { motionSettings } from "@/config/motion";
+import { downloadCalendarEvent } from "@/lib/calendar";
+import {
+  BrassLantern,
+  DecorativeDivider,
+  FloralSprig,
+  JasmineGarland,
+  MiniatureCorner,
+  OrnamentalArch,
+  SectionTransitionOrnament,
+} from "@/components/artwork/Monogram";
+import { GateOpeningIntro } from "@/components/invitation/GateOpeningIntro";
+import { MusicToggle } from "@/components/ui/MusicToggle";
+import { playHeroReveal, setupHeroParallax, setupScrollScenes } from "@/components/motion/InvitationMotion";
+
+export function InvitationExperience() {
+  const [copied, setCopied] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const heroArtRef = useRef<HTMLDivElement>(null);
+  const heroCtxRef = useRef<gsap.Context | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const audio = new Audio("/audio/invitation-theme.mp3");
+    audio.loop = true;
+    audio.volume = 0.45;
+    audioRef.current = audio;
+
+    const handleEnded = () => setMusicPlaying(false);
+    audio.addEventListener("ended", handleEnded);
+
+    return () => {
+      audio.removeEventListener("ended", handleEnded);
+      audio.pause();
+      audio.src = "";
+      audioRef.current = null;
+    };
+  }, []);
+
+  const startMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || !audio.paused) return;
+    void audio
+      .play()
+      .then(() => setMusicPlaying(true))
+      .catch(() => setMusicPlaying(false));
+  }, []);
+
+  const toggleMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      setMusicPlaying(false);
+      return;
+    }
+    void audio
+      .play()
+      .then(() => setMusicPlaying(true))
+      .catch(() => setMusicPlaying(false));
+  }, []);
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    const scrollCtx = setupScrollScenes(shellRef.current);
+    const cleanupParallax = setupHeroParallax(heroArtRef.current);
+    return () => {
+      scrollCtx?.revert();
+      cleanupParallax?.();
+      heroCtxRef.current?.revert();
+    };
+  }, [shouldReduceMotion]);
+
+  const handleGateOpened = useCallback((animateHero: boolean) => {
+    document.getElementById("hero-title")?.focus();
+    if (animateHero && !shouldReduceMotion) {
+      heroCtxRef.current?.revert();
+      heroCtxRef.current = playHeroReveal(shellRef.current) ?? null;
+    }
+  }, [shouldReduceMotion]);
+
+  const copyAddress = async () => {
+    if (event.venue.address.startsWith("[")) return;
+    await navigator.clipboard.writeText(event.venue.address);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
+  };
+
+  return <main className="invitation-experience">
+    <div className="site-shell" ref={shellRef}>
+      <MiniatureCorner className="shell-corner shell-corner--tl"/>
+      <MiniatureCorner className="shell-corner shell-corner--tr"/>
+      <MiniatureCorner className="shell-corner shell-corner--bl"/>
+      <MiniatureCorner className="shell-corner shell-corner--br"/>
+      <section className="hero" id="top" aria-labelledby="hero-title">
+        <div className="hero-grain" aria-hidden="true"/>
+        <div className="hero-garlands" aria-hidden="true">
+          <JasmineGarland className="hero-garland hero-garland--left-outer"/>
+          <JasmineGarland className="hero-garland hero-garland--left-inner"/>
+          <JasmineGarland className="hero-garland hero-garland--right-inner"/>
+          <JasmineGarland className="hero-garland hero-garland--right-outer"/>
+        </div>
+        <div className="petal-field" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, i) => (
+            <svg key={i} className={`falling-petal falling-petal--${i + 1}`} viewBox="0 0 18 24" fill="none">
+              <path d="M9 1C4 6 2 13 6 19c2 3 4 4 3 4 4-2 8-8 6-15-1-3-3-5-6-7Z" fill="currentColor"/>
+            </svg>
+          ))}
+        </div>
+        <MiniatureCorner className="hero-corner hero-corner--tl"/>
+        <MiniatureCorner className="hero-corner hero-corner--tr"/>
+        <div className="hero-copy">
+          <p className="auspicious" lang="hi">{event.copy.auspicious}</p>
+          <p className="eyebrow">A promise, a beginning, a lifetime</p>
+          <h1 id="hero-title" tabIndex={-1}>The Beginning<br/><em>of Forever</em></h1>
+          <div className="hero-names">
+            <span className="hero-name hero-name--groom">{event.couple.groom}</span>
+            <span className="hero-name-pair">
+              <span className="hero-ampersand" aria-hidden="true">&amp;</span>
+              <span className="hero-name hero-name--bride">{event.couple.bride}</span>
+            </span>
+          </div>
+          <p className="event-kind">
+            <span>{event.type}</span>
+            <span className="event-kind-rule" aria-hidden="true"/>
+          </p>
+          <p className="hero-date">{weekday}, {event.date.display}</p>
+          <div className="hero-meta-strip">
+            <div><span className="hero-meta-label">Time</span><strong>{event.venue.time}</strong></div>
+            <div><span className="hero-meta-label">Venue</span><strong>{event.venue.name}, {event.venue.city}</strong></div>
+          </div>
+          <div className="hero-actions">
+            <motion.button className="hero-rsvp-cta" type="button" onClick={downloadCalendarEvent} whileHover={shouldReduceMotion ? undefined : { y: -1 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }} transition={motionSettings.uiTransition}><CalendarDays size={15}/> Save the date</motion.button>
+            <a className="hero-action-link" href={event.venue.mapUrl} target="_blank" rel="noopener noreferrer"><MapPin size={15}/> Open location</a>
+          </div>
+        </div>
+        <div className="hero-art" ref={heroArtRef}>
+          <OrnamentalArch className="hero-arch-frame"/>
+          <BrassLantern className="hero-lantern hero-lantern--left"/>
+          <BrassLantern className="hero-lantern hero-lantern--right"/>
+          <FloralSprig className="hero-sprig hero-sprig--left"/>
+          <FloralSprig className="hero-sprig hero-sprig--right"/>
+          <div className="hero-illustration-frame">
+            <Image
+              src="/illustrations/ring-ceremony-illustration.jpg"
+              alt="Illustrated engagement ceremony portrait of Kratarth and Shreya under an ornamental Mughal arch"
+              fill
+              priority
+              sizes="(max-width: 640px) 84vw, (max-width: 1120px) 42vw, 440px"
+              className="hero-illustration-img"
+            />
+          </div>
+          <div className="arch-caption" aria-hidden="true"><span>शुभ</span><i>✦</i><span>मंगल</span></div>
+        </div>
+      </section>
+
+      <section className="invitation-section section-wrap" id="invitation">
+        <SectionTransitionOrnament className="section-ornament--top"/>
+        <div className="invitation-layout">
+          <div className="message-mark"><span>To our</span><span>dear ones</span><FloralSprig/></div>
+          <div className="message-copy">
+            <p className="section-overline">A note from the families</p>
+            <p className="invitation-en">{event.copy.invitationEn}</p>
+            <DecorativeDivider/>
+            <p className="invitation-hi" lang="hi">{event.copy.invitationHi}</p>
+            <div className="message-signoff"><span>With love</span><span className="script-signature">Kratarth &amp; Shreya</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="details-section" id="details">
+        <div className="section-wrap details-wrap">
+          <div className="details-heading"><p className="section-overline">Save the date</p><h2>A day to<br/><em>remember</em></h2><p>We look forward to celebrating this new beginning with you.</p></div>
+          <div className="details-engraving" aria-hidden="true">
+            <OrnamentalArch/>
+            <BrassLantern className="details-lantern details-lantern--left"/>
+            <BrassLantern className="details-lantern details-lantern--right"/>
+            <div className="engraving-center"><span>{weekday}</span><strong>26</strong><i>February</i><span>2027</span></div>
+            <FloralSprig className="engraving-sprig"/>
+          </div>
+          <div className="event-facts">
+            <div className="event-fact event-fact--date"><span className="fact-label">The day</span><strong>{weekday}</strong><span>{event.date.display}</span></div>
+            <div className="event-fact"><span className="fact-label">The hour</span><strong>{event.venue.time}</strong><span>Evening celebration</span></div>
+            <div className="event-fact"><span className="fact-label">The place</span><strong>{event.venue.name}</strong><span>{event.venue.city}</span></div>
+            <div className="event-address"><MapPin size={17} strokeWidth={1.5}/><span>{event.venue.address}</span></div>
+          </div>
+          <div className="details-actions">
+            <motion.button className="outline-button" type="button" onClick={downloadCalendarEvent} whileHover={shouldReduceMotion ? undefined : { y: -1 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }} transition={motionSettings.uiTransition}><CalendarDays size={17}/> Add to calendar</motion.button>
+            <motion.button className="outline-button" type="button" onClick={copyAddress} whileHover={shouldReduceMotion ? undefined : { y: -1 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }} transition={motionSettings.uiTransition}><Copy size={16}/>{copied ? "Address copied" : "Copy address"}{copied && <Check size={15}/>}</motion.button>
+            <motion.a className="outline-button" href={event.venue.mapUrl} target="_blank" rel="noopener noreferrer" whileHover={shouldReduceMotion ? undefined : { y: -1 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }} transition={motionSettings.uiTransition}><MapPin size={16}/> Open location</motion.a>
+          </div>
+          <p className="detail-note" id="location-note">We look forward to celebrating this joyous evening with you.</p>
+        </div>
+      </section>
+
+      <footer className="closing-section">
+        <div className="closing-ornament" aria-hidden="true"><FloralSprig/><FloralSprig/></div>
+        <p className="section-overline">Until we celebrate together</p>
+        <p className="closing-en">{event.copy.closingEn}</p>
+        <p className="closing-hi" lang="hi">{event.copy.closingHi}</p>
+        <div className="closing-rule"><i/><span>With love</span><i/></div>
+        <p className="closing-names">Kratarth <i>&amp;</i> Shreya</p>
+        <p className="closing-date">{event.date.display} · {event.type}</p>
+      </footer>
+    </div>
+
+    <MusicToggle playing={musicPlaying} onToggle={toggleMusic} />
+    <GateOpeningIntro shellRef={shellRef} onUserInteract={startMusic} onOpened={handleGateOpened} />
+  </main>;
+}
