@@ -84,6 +84,48 @@ already been installed.
 
 ## Entries
 
+### Entry 022 — Mobile typography positioning & arch/lantern framing fixes
+
+**Date:** 29 December 2026  
+**Time:** 00:48 IST (UTC+05:30)  
+**Phase:** Phase 5 — Mobile typographic positioning & visual QA polish  
+**Status:** Implemented; `npx tsc --noEmit` passed.
+
+**Added**
+- `overflow: hidden` on `.hero-art` and explicit height `calc(100% - 34px)` (`calc(100% - 28px)` on mobile) on `.hero-arch-frame` in `src/app/globals.css` so the arch frames only the couple illustration instead of extending upward behind hero text.
+
+**Changed**
+- Hero mobile spacing (`<= 640px`): increased top padding (`62px 22px 44px`) so `॥ श्री गणेशाय नमः ॥` clears top garlands/corner filigree; tightened `The Beginning / of Forever`, `Kratarth / & Shreya`, and `THE ENGAGEMENT CEREMONY` vertical rhythm.
+- Invitation Message mobile typography: tightened `.message-mark` (`38px`, `line-height: 0.94`, `span:nth-child(2) { margin-left: 18px }`), tucked `.floral-sprig` (`44px`), balanced bilingual copy (`.invitation-en { 21px; line-height: 1.48 }`, `.invitation-hi { 16px; line-height: 1.88 }`), and aligned `.message-signoff` (`justify-content: space-between`).
+- Event Details mobile framing: positioned `.details-lantern` relative to `.details-engraving` (`left: -14px; right: -14px; top: 18px`), tightened `.details-heading h2` (`line-height: 1.02`), and centered `FRIDAY / 26 / February / 2027` inside the arch (`inset: 26% 0 12%`).
+
+**Removed**
+- Unbounded `height: auto` on `.hero-arch-frame` that caused the arch to bleed behind hero typography.
+
+**Decisions**
+- Contained `.hero-arch-frame` inside `.hero-art` on both desktop and mobile so the arch never collides with `THE ENGAGEMENT CEREMONY`, date, or venue text.
+
+**Files added**
+- None.
+
+**Files changed**
+- `src/app/globals.css`
+- `03_PROGRESS_LOG.md`
+
+**Dependencies added/removed**
+- None.
+
+**Tests / build**
+- Command: `npx tsc --noEmit` -> Passed (exit code `0`).
+
+**Known issues / blockers**
+- Push to GitHub to update live Vercel deployment (`https://the-beginning-of-forever-five.vercel.app`).
+
+**Next**
+- Commit and push changes to GitHub (`git add . && git commit -m "Fix mobile typography & arch positioning" && git push`).
+
+**Approval:** Requested by user and implemented.
+
 ### Entry 021 — Mobile-first layout fixes across gate/hero/details and removal of MusicToggle button
 
 **Date:** 29 December 2026  

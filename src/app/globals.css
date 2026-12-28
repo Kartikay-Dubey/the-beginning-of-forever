@@ -86,8 +86,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero-action-link { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; padding: 8px 2px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .14em; cursor: pointer; transition: color .2s; }
 .hero-action-link:hover { color: var(--red); }
 .hero-action-link svg { color: var(--red); }
-.hero-art { width: 100%; max-width: 420px; justify-self: center; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; color: var(--gold); padding: 18px 22px 0; }
-.hero-arch-frame { position: absolute; inset: -6px 0 auto; width: 100%; height: auto; pointer-events: none; opacity: .55; z-index: 0; }
+.hero-art { width: 100%; max-width: 420px; justify-self: center; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; color: var(--gold); padding: 18px 22px 0; overflow: hidden; }
+.hero-arch-frame { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - 34px); pointer-events: none; opacity: .52; z-index: 0; }
 .hero-sprig { position: absolute; width: 58px; bottom: 34px; color: var(--green); opacity: .65; pointer-events: none; z-index: 3; }
 .hero-sprig--left { left: -6px; transform: rotate(-14deg); }
 .hero-sprig--right { right: -6px; transform: scaleX(-1) rotate(-14deg); }
@@ -219,60 +219,64 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .mobile-menu-button svg { width: 20px; }
   .mobile-nav { position: absolute; z-index: 8; top: 65px; left: 0; right: 0; display: flex; flex-direction: column; gap: 0; background: var(--ivory); border-bottom: 1px solid var(--line); padding: 7px 24px 16px; }
   .mobile-nav a { padding: 14px 0; border-top: 1px solid rgba(48,39,32,.09); color: var(--red); font: 19px var(--font-display); }
-  .hero { min-height: auto; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 32px; padding: 52px 22px 46px; }
-  .auspicious { margin: 0 0 18px; font-size: 16px; }
-  .eyebrow { font-size: 8px; margin-bottom: 10px; }
-  .hero h1 { font-size: clamp(40px, 11vw, 54px); line-height: 1.06; }
+  .hero { min-height: auto; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 28px; padding: 62px 22px 44px; }
+  .auspicious { margin: 0 0 16px; font-size: 16px; }
+  .eyebrow { font-size: 8.5px; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(38px, 10.4vw, 50px); line-height: 1.04; }
   .hero h1 em { margin-left: 0; }
-  .hero-names { margin-top: 20px; padding-top: 18px; gap: 3px; }
-  .hero-name { font-size: clamp(32px, 8.5vw, 40px); letter-spacing: -.015em; }
-  .hero-name-pair { padding-left: 20px; gap: 9px; }
-  .hero-ampersand { font-size: 26px; }
-  .event-kind { margin: 18px 0 5px; gap: 10px; font-size: 9.5px; letter-spacing: .18em; white-space: nowrap; }
+  .hero-names { margin-top: 18px; padding-top: 16px; gap: 2px; }
+  .hero-name { font-size: clamp(30px, 8.2vw, 38px); line-height: 1.04; letter-spacing: -.015em; }
+  .hero-name-pair { padding-left: 16px; gap: 8px; }
+  .hero-ampersand { font-size: 25px; }
+  .event-kind { margin: 16px 0 4px; gap: 10px; font-size: 9.5px; letter-spacing: .18em; white-space: nowrap; }
   .event-kind-rule { width: 26px; }
   .hero-date { font-size: 17px; }
-  .hero-meta-strip { grid-template-columns: 1fr; gap: 12px; margin-top: 18px; padding: 12px 0; }
-  .hero-actions { margin-top: 20px; gap: 10px 14px; }
+  .hero-meta-strip { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; padding: 12px 0; }
+  .hero-actions { margin-top: 18px; gap: 10px 14px; }
   .hero-rsvp-cta, .hero-action-link { min-height: 44px; }
-  .hero-art { position: static; width: min(100%, 300px); height: auto; margin: 0 auto; opacity: 1; padding: 12px 10px 0; }
-  .hero-garlands { inset: 6px 14px auto; }
-  .hero-garland { width: 19px; }
+  .hero-art { position: static; width: min(100%, 300px); height: auto; margin: 0 auto; opacity: 1; padding: 14px 12px 0; overflow: hidden; }
+  .hero-arch-frame { height: calc(100% - 28px); opacity: .45; }
+  .hero-garlands { inset: 4px 16px auto; }
+  .hero-garland { width: 18px; }
   .hero-garland--left-inner, .hero-garland--right-inner { display: none; }
   .hero-corner { display: none; }
-  .hero-lantern { width: 24px; top: 24px; }
-  .hero-lantern--left { left: 2px; }
-  .hero-lantern--right { right: 2px; }
-  .details-lantern { width: 20px; top: 16px; opacity: .7; }
-  .hero-sprig { width: 36px; bottom: 24px; }
-  .hero-sprig--left { left: 0; }
-  .hero-sprig--right { right: 0; }
+  .hero-lantern { width: 22px; top: 20px; }
+  .hero-lantern--left { left: 4px; }
+  .hero-lantern--right { right: 4px; }
+  .details-lantern { width: 20px; top: 18px; opacity: .72; }
+  .details-lantern--left { left: -14px; }
+  .details-lantern--right { right: -14px; }
+  .hero-sprig { width: 34px; bottom: 24px; }
+  .hero-sprig--left { left: 2px; }
+  .hero-sprig--right { right: 2px; }
   .intro-sprig { width: 46px; }
   .intro-sprig--left { left: -16px; }
   .intro-sprig--right { right: -16px; }
   .arch-caption { font-size: 12px; }
   .hero-index { bottom: 26px; left: 27px; font-size: 12px; }
   .hero-index i { width: 42px; }
-  .section-wrap { padding-left: 24px; padding-right: 24px; }
-  .invitation-section { padding-top: 76px; padding-bottom: 82px; }
-  .invitation-layout { display: block; margin-top: 24px; }
-  .message-mark { min-height: 0; font-size: 44px; margin-bottom: 28px; }
-  .message-mark .floral-sprig { position: absolute; width: 54px; right: 8px; top: -6px; margin: 0; transform: rotate(28deg); }
-  .message-copy .section-overline { font-size: 8px; margin-bottom: 18px; }
-  .invitation-en { font-size: 24px; line-height: 1.42; }
-  .divider { margin: 24px 0; }
-  .invitation-hi { font-size: 17px; line-height: 1.95; }
-  .message-signoff { margin-top: 27px; gap: 12px; font-size: 8px; }
-  .script-signature { font-size: 22px; }
-  .details-wrap { padding-top: 64px; padding-bottom: 68px; }
-  .details-heading { margin-top: 18px; width: 100%; }
-  .details-heading h2, .rsvp-intro h2 { font-size: clamp(42px, 11vw, 56px); line-height: 1.05; }
-  .details-heading > p:last-child { max-width: 280px; font-size: 15px; }
-  .details-engraving { position: relative; top: auto; right: auto; width: min(100%, 250px); height: 260px; margin: 28px auto 0; opacity: .9; }
-  .engraving-center { inset: 29% 0 10%; gap: 4px; }
-  .engraving-center strong { font-size: 68px; }
-  .engraving-center i { font-size: 20px; }
-  .engraving-center span { font-size: 7px; }
-  .details-engraving .engraving-sprig { width: 37px; }
+  .section-wrap { padding-left: 22px; padding-right: 22px; }
+  .invitation-section { padding-top: 56px; padding-bottom: 64px; }
+  .invitation-layout { display: block; margin-top: 16px; }
+  .message-mark { min-height: 0; font-size: 38px; line-height: .94; margin-bottom: 22px; }
+  .message-mark span:nth-child(2) { margin-left: 18px; }
+  .message-mark .floral-sprig { position: absolute; width: 44px; right: 4px; top: 2px; margin: 0; transform: rotate(24deg); opacity: .72; }
+  .message-copy .section-overline { font-size: 8.5px; margin-bottom: 14px; }
+  .invitation-en { font-size: 21px; line-height: 1.48; }
+  .divider { margin: 20px 0; }
+  .invitation-hi { font-size: 16px; line-height: 1.88; }
+  .message-signoff { margin-top: 24px; padding-top: 14px; align-items: center; justify-content: space-between; gap: 12px; font-size: 8.5px; }
+  .script-signature { font-size: 21px; }
+  .details-wrap { padding-top: 56px; padding-bottom: 60px; }
+  .details-heading { margin-top: 6px; width: 100%; }
+  .details-heading h2 { font-size: clamp(38px, 10.4vw, 50px); line-height: 1.02; margin: 12px 0 14px; }
+  .details-heading > p:last-child { max-width: 290px; font-size: 15px; line-height: 1.6; }
+  .details-engraving { position: relative; top: auto; right: auto; width: min(100%, 240px); height: 255px; margin: 26px auto 0; opacity: .95; }
+  .engraving-center { inset: 26% 0 12%; gap: 5px; }
+  .engraving-center strong { font-size: 64px; }
+  .engraving-center i { font-size: 19px; }
+  .engraving-center span { font-size: 7.5px; }
+  .details-engraving .engraving-sprig { width: 34px; right: 11%; bottom: 13%; }
   .event-facts { margin-top: 32px; grid-template-columns: 1fr; row-gap: 18px; padding-top: 18px; }
   .event-fact strong { font-size: 19px; }
   .event-fact > span:last-child { font-size: 10px; }
