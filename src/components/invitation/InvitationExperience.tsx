@@ -40,9 +40,26 @@ export function InvitationExperience() {
     };
   }, []);
 
+  const primeMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || !audio.paused) return;
+    audio.muted = true;
+    void audio
+      .play()
+      .then(() => {
+        audio.pause();
+        audio.currentTime = 0;
+        audio.muted = false;
+      })
+      .catch(() => {
+        audio.muted = false;
+      });
+  }, []);
+
   const startMusic = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || !audio.paused) return;
+    audio.muted = false;
     void audio.play().catch(() => {});
   }, []);
 
@@ -121,15 +138,22 @@ export function InvitationExperience() {
           <BrassLantern className="hero-lantern hero-lantern--right"/>
           <FloralSprig className="hero-sprig hero-sprig--left"/>
           <FloralSprig className="hero-sprig hero-sprig--right"/>
-          <div className="hero-illustration-frame">
-            <Image
-              src="/illustrations/ring-ceremony-illustration.jpg"
-              alt="Illustrated engagement ceremony portrait of Kratarth and Shreya under an ornamental Mughal arch"
-              fill
-              priority
-              sizes="(max-width: 640px) 84vw, (max-width: 1120px) 42vw, 440px"
-              className="hero-illustration-img"
-            />
+          <div className="hero-portrait-wrap">
+            <svg className="hero-photo-border" viewBox="0 0 340 500" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path className="photo-border-outer" d="M4 496V4h332v492H4Z" stroke="#9c352f" strokeWidth="1.6" strokeOpacity=".85"/>
+              <path className="photo-border-inner" d="M10 490V10h320v480H10Z" stroke="#c19a58" strokeWidth="1.25"/>
+              <path className="photo-border-corner" d="M4 28C18 28 28 18 28 4M336 28c-14 0-24-10-24-24M4 472c14 0 24 10 24 24M336 472c-14 0-24 10-24 24" stroke="#9c352f" strokeWidth="1.35"/>
+            </svg>
+            <div className="hero-illustration-frame">
+              <Image
+                src="/illustrations/ring-ceremony-illustration.jpg"
+                alt="Illustrated engagement ceremony portrait of Kratarth and Shreya under an ornamental Mughal arch"
+                fill
+                priority
+                sizes="(max-width: 640px) 84vw, (max-width: 1120px) 42vw, 440px"
+                className="hero-illustration-img"
+              />
+            </div>
           </div>
           <div className="arch-caption" aria-hidden="true"><span>शुभ</span><i>✦</i><span>मंगल</span></div>
         </div>
@@ -201,6 +225,6 @@ export function InvitationExperience() {
       </footer>
     </div>
 
-    <GateOpeningIntro shellRef={shellRef} onUserInteract={startMusic} onOpened={handleGateOpened} />
+    <GateOpeningIntro shellRef={shellRef} onUserInteract={primeMusic} onMusicStart={startMusic} onOpened={handleGateOpened} />
   </main>;
 }

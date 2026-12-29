@@ -18,12 +18,14 @@ export type GateState =
 interface GateOpeningIntroProps {
   shellRef: React.RefObject<HTMLDivElement | null>;
   onUserInteract?: () => void;
+  onMusicStart?: () => void;
   onOpened: (animateHero: boolean) => void;
 }
 
 export function GateOpeningIntro({
   shellRef,
   onUserInteract,
+  onMusicStart,
   onOpened,
 }: GateOpeningIntroProps) {
   const [gateState, setGateState] = useState<GateState>("CLOSED");
@@ -33,8 +35,22 @@ export function GateOpeningIntro({
   const rightPanelRef = useRef<HTMLDivElement>(null);
   const sealRef = useRef<HTMLButtonElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const doorAudioRef = useRef<HTMLAudioElement | null>(null);
   const heroTriggeredRef = useRef(false);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const doorAudio = new Audio("/audio/door-open.mp3");
+    doorAudio.preload = "auto";
+    doorAudio.volume = 0.72;
+    doorAudioRef.current = doorAudio;
+
+    return () => {
+      doorAudio.pause();
+      doorAudio.src = "";
+      doorAudioRef.current = null;
+    };
+  }, []);
 
   // Lock body scroll while the gate overlay is active; restore immediately on OPENED or unmount.
   useEffect(() => {
@@ -53,14 +69,19 @@ export function GateOpeningIntro({
     (animateHero: boolean) => {
       timelineRef.current?.kill();
       timelineRef.current = null;
+      if (doorAudioRef.current) {
+        doorAudioRef.current.pause();
+        doorAudioRef.current.currentTime = 0;
+      }
       if (shellRef.current) {
         gsap.set(shellRef.current, { clearProps: "transform,opacity" });
       }
       setGateState("OPENED");
       document.body.style.overflow = "";
       onOpened(animateHero);
+      onMusicStart?.();
     },
-    [shellRef, onOpened],
+    [shellRef, onOpened, onMusicStart],
   );
 
   const handleActivateSeal = useCallback(() => {
@@ -85,21 +106,11 @@ export function GateOpeningIntro({
     }
 
     const isMobile = window.matchMedia("(max-width: 640px)").matches;
-    const crackPath = seal.querySelector<SVGPathElement>(".wax-seal-crack");
-    const sealLeftHalf = seal.querySelector(".wax-seal-half--left");
-    const sealRightHalf = seal.querySelector(".wax-seal-half--right");
+    const sealBody = seal.querySelector(".wax-seal-body");
     const sealMonogram = seal.querySelector(".wax-seal-monogram");
+    const sealPetals = seal.querySelectorAll(".seal-petal");
     const gateGlow = gate.querySelector(".gate-cinematic-glow");
     const gateText = overlay.querySelectorAll(".gate-prompt, .gate-stage-decor");
-
-    if (crackPath) {
-      try {
-        const len = crackPath.getTotalLength();
-        gsap.set(crackPath, { strokeDasharray: len, strokeDashoffset: len, autoAlpha: 1 });
-      } catch {
-        // Ignore if path has zero length.
-      }
-    }
 
     if (shellRef.current) {
       gsap.set(shellRef.current, { opacity: 0.15, scale: 0.93, transformOrigin: "50% 35%" });
@@ -111,33 +122,59 @@ export function GateOpeningIntro({
       defaults: { ease: "power2.inOut" },
       onComplete: () => {
         setGateState("OPENED");
+        onMusicStart?.();
       },
     });
     timelineRef.current = tl;
 
-    // Phase 1: Wax seal press & unhurried hairline crack
-    tl.to(seal, { scale: 0.9, duration: 0.28, ease: "power2.inOut" });
-    if (crackPath) {
-      tl.to(crackPath, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }, "<0.08");
-    }
+    // Phase 1: Soft physical press on the wax seal
+    tl.to(seal, { scale: 0.91, duration: 0.22, ease: "power2.inOut" });
 
-    // Phase 2: Seal separates gracefully + subtle gate tension response
+    // Phase 2: Seal fades away as a stream of petals flies in a row across the screen
     tl.call(() => setGateState("SEAL_RELEASED"))
-      .to(seal, { scale: 1, duration: 0.22, ease: "power2.out" })
-      .to(sealMonogram, { autoAlpha: 0, scale: 0.85, duration: 0.34 }, "release")
-      .to(sealLeftHalf, { x: -20, y: 8, rotate: -12, autoAlpha: 0, duration: 0.62, ease: "power2.inOut" }, "release")
-      .to(sealRightHalf, { x: 20, y: 8, rotate: 12, autoAlpha: 0, duration: 0.62, ease: "power2.inOut" }, "release")
-      .to(gateText, { autoAlpha: 0, y: 10, duration: 0.52, ease: "power2.inOut" }, "release+=0.08")
-      .to(gate, { scale: 1.015, duration: 0.36, ease: "power2.out" }, "release+=0.2");
+      .to(seal, { scale: 1.04, duration: 0.25, ease: "power2.out" })
+      .to([sealBody, sealMonogram], { autoAlpha: 0, scale: 1.08, duration: 0.72, ease: "power2.inOut" }, "release")
+      .fromTo(
+        sealPetals,
+        { x: -10, y: 8, scale: 0.35, rotate: -20, autoAlpha: 0 },
+        {
+          x: (i) => (isMobile ? 42 + i * 24 : 70 + i * 38),
+          y: (i) => -55 - (i % 3) * 28 - i * 10,
+          scale: 1,
+          rotate: (i) => 28 + i * 18,
+          keyframes: [
+            { autoAlpha: 0.9, duration: 0.22 },
+            { autoAlpha: 0.75, duration: 0.55 },
+            { autoAlpha: 0, duration: 0.38 },
+          ],
+          duration: 1.15,
+          stagger: 0.065,
+          ease: "power1.out",
+        },
+        "release+=0.05",
+      )
+      .to(gateText, { autoAlpha: 0, y: 10, duration: 0.55, ease: "power2.inOut" }, "release+=0.12")
+      .to(gate, { scale: 1.015, duration: 0.38, ease: "power2.out" }, "release+=0.25");
 
-    // Phase 3 & 4: Both palace doors swing open smoothly in 3D + warm threshold light blooms
-    tl.call(() => setGateState("OPENING"))
+    // Phase 3 & 4: Heavy door foley audio syncs right as both palace doors swing open in 3D
+    tl.call(
+      () => {
+        setGateState("OPENING");
+        const audio = doorAudioRef.current;
+        if (audio) {
+          audio.currentTime = 0;
+          void audio.play().catch(() => {});
+        }
+      },
+      undefined,
+      "doors-=0.06",
+    )
       .to(
         leftDoor,
         {
           rotationY: isMobile ? -95 : -106,
-          duration: 2.0,
-          ease: "power2.inOut",
+          duration: 3.1,
+          ease: "sine.inOut",
           transformOrigin: "0% 50%",
         },
         "doors",
@@ -146,8 +183,8 @@ export function GateOpeningIntro({
         rightDoor,
         {
           rotationY: isMobile ? 95 : 106,
-          duration: 2.0,
-          ease: "power2.inOut",
+          duration: 3.1,
+          ease: "sine.inOut",
           transformOrigin: "100% 50%",
         },
         "doors",
@@ -157,12 +194,12 @@ export function GateOpeningIntro({
       tl.fromTo(
         gateGlow,
         { autoAlpha: 0, scale: 0.72 },
-        { autoAlpha: 1, scale: 1.15, duration: 1.5, ease: "power2.out" },
-        "doors+=0.25",
+        { autoAlpha: 1, scale: 1.15, duration: 2.0, ease: "sine.out" },
+        "doors+=0.35",
       );
     }
 
-    // Phase 5 & 6: Camera glides through the open threshold as invitation emerges
+    // Phase 5 & 6: Camera zooms straight through the open palace doorway, then fades into the invitation
     tl.call(
       () => {
         setGateState("REVEALING");
@@ -172,7 +209,7 @@ export function GateOpeningIntro({
         }
       },
       undefined,
-      "doors+=0.7",
+      "doors+=1.4",
     );
 
     if (shellRef.current) {
@@ -181,34 +218,45 @@ export function GateOpeningIntro({
         {
           opacity: 1,
           scale: 1,
-          duration: 1.75,
+          duration: 2.1,
           ease: "power2.out",
           clearProps: "transform,opacity",
         },
-        "doors+=0.7",
+        "doors+=1.4",
       );
     }
 
     tl.to(
       gate,
       {
-        scale: isMobile ? 1.16 : 1.24,
-        autoAlpha: 0,
-        duration: 1.25,
+        scale: isMobile ? 1.95 : 2.25,
+        y: isMobile ? -12 : -18,
+        duration: 2.0,
         ease: "power2.inOut",
+        transformOrigin: "50% 52%",
       },
-      "doors+=1.05",
-    ).to(
-      overlay,
-      {
-        autoAlpha: 0,
-        duration: 1.0,
-        ease: "power2.inOut",
-        pointerEvents: "none",
-      },
-      "doors+=1.25",
-    );
-  }, [gateState, onUserInteract, shouldReduceMotion, finishImmediately, shellRef, onOpened]);
+      "doors+=1.0",
+    )
+      .to(
+        gate,
+        {
+          autoAlpha: 0,
+          duration: 1.05,
+          ease: "power2.inOut",
+        },
+        "doors+=2.05",
+      )
+      .to(
+        overlay,
+        {
+          autoAlpha: 0,
+          duration: 1.1,
+          ease: "power2.inOut",
+          pointerEvents: "none",
+        },
+        "doors+=2.2",
+      );
+  }, [gateState, onUserInteract, onMusicStart, shouldReduceMotion, finishImmediately, shellRef, onOpened]);
 
   const handleSkip = useCallback(() => {
     if (gateState === "OPENED") return;

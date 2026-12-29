@@ -19,7 +19,7 @@ export const WaxSeal = forwardRef<HTMLButtonElement, WaxSealProps>(function WaxS
       className="palace-wax-seal"
       onClick={onActivate}
       disabled={disabled}
-      aria-label="Tap wax seal to open royal palace gates"
+      aria-label="Open the royal palace doors"
     >
       <svg className="wax-seal-svg" viewBox="0 0 112 112" fill="none" aria-hidden="true">
         <defs>
@@ -28,40 +28,16 @@ export const WaxSeal = forwardRef<HTMLButtonElement, WaxSealProps>(function WaxS
             <stop offset="58%" stopColor="#8d2b25" />
             <stop offset="100%" stopColor="#611915" />
           </radialGradient>
-          <clipPath id="wax-left-half">
-            <rect x="0" y="0" width="56" height="112" />
-          </clipPath>
-          <clipPath id="wax-right-half">
-            <rect x="56" y="0" width="56" height="112" />
-          </clipPath>
         </defs>
 
-        {/* Left separable organic wax half */}
-        <g className="wax-seal-half wax-seal-half--left" clipPath="url(#wax-left-half)">
+        <g className="wax-seal-body">
           <path d={ORGANIC_WAX_PATH} fill="url(#burgundy-wax)" stroke="#541511" strokeWidth="1.4" />
           <circle cx="56" cy="56" r="39" stroke="#d5b879" strokeWidth="1.1" strokeOpacity=".8" />
           <circle cx="56" cy="56" r="35" stroke="#d5b879" strokeWidth=".7" strokeDasharray="2.5 2.5" strokeOpacity=".65" />
           <circle cx="56" cy="56" r="31" stroke="#4d120f" strokeWidth=".8" strokeOpacity=".6" />
         </g>
-
-        {/* Right separable organic wax half */}
-        <g className="wax-seal-half wax-seal-half--right" clipPath="url(#wax-right-half)">
-          <path d={ORGANIC_WAX_PATH} fill="url(#burgundy-wax)" stroke="#541511" strokeWidth="1.4" />
-          <circle cx="56" cy="56" r="39" stroke="#d5b879" strokeWidth="1.1" strokeOpacity=".8" />
-          <circle cx="56" cy="56" r="35" stroke="#d5b879" strokeWidth=".7" strokeDasharray="2.5 2.5" strokeOpacity=".65" />
-          <circle cx="56" cy="56" r="31" stroke="#4d120f" strokeWidth=".8" strokeOpacity=".6" />
-        </g>
-
-        {/* Hairline crack revealed on press */}
-        <path
-          className="wax-seal-crack"
-          d="M56 9l-3 18 5 16-4 17 4 17-2 26"
-          stroke="#f6f0e5"
-          strokeWidth="1.35"
-          strokeOpacity=".88"
-          strokeLinecap="round"
-        />
       </svg>
+
       <span className="wax-seal-monogram" aria-hidden="true">
         K
         <svg className="wax-seal-heart" viewBox="0 0 16 15" fill="none" aria-hidden="true">
@@ -74,6 +50,15 @@ export const WaxSeal = forwardRef<HTMLButtonElement, WaxSealProps>(function WaxS
         </svg>
         S
       </span>
+
+      {/* Row of petals that unfurl and drift away as the seal fades */}
+      <div className="seal-petals" aria-hidden="true">
+        {Array.from({ length: 7 }, (_, i) => (
+          <svg key={i} className={`seal-petal seal-petal--${i + 1}`} viewBox="0 0 18 24" fill="none">
+            <path d="M9 1C4 6 2 13 6 19c2 3 4 4 3 4 4-2 8-8 6-15-1-3-3-5-6-7Z" fill="currentColor" />
+          </svg>
+        ))}
+      </div>
     </button>
   );
 });

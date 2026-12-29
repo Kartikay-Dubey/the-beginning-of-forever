@@ -345,6 +345,23 @@ export function setupScrollScenes(scope: HTMLElement | null) {
   if (!scope) return;
 
   const ctx = gsap.context(() => {
+    // Scroll-drawn ornamental border outside the couple illustration
+    const photoBorderPaths = prepareSvgDraw(scope.querySelectorAll(".hero-photo-border path"));
+    const heroPortraitWrap = scope.querySelector(".hero-portrait-wrap");
+    if (photoBorderPaths.length && heroPortraitWrap) {
+      gsap.to(photoBorderPaths, {
+        strokeDashoffset: 0,
+        ease: "none",
+        stagger: 0.14,
+        scrollTrigger: {
+          trigger: heroPortraitWrap,
+          start: "top 95%",
+          end: "bottom 55%",
+          scrub: 1.2,
+        },
+      });
+    }
+
     // Section transition ornaments (lotus & vine line-draw)
     scope.querySelectorAll(".section-ornament").forEach((ornament) => {
       const paths = prepareSvgDraw(ornament.querySelectorAll("path"));

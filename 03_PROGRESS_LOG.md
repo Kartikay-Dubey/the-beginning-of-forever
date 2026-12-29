@@ -84,6 +84,143 @@ already been installed.
 
 ## Entries
 
+### Entry 029 — Removed door sparkles; added camera zoom-through palace threshold transition
+
+**Date:** 29 December 2026  
+**Time:** 14:56 IST (UTC+05:30)  
+**Phase:** Phase 4 & Phase 5 — Gate zoom-through entrance transition  
+**Status:** Implemented; `npx tsc --noEmit` passed.
+
+**Added**
+- Smooth camera zoom-through doorway transition in `src/components/invitation/GateOpeningIntro.tsx`: `.royal-gate` scales smoothly into the open threshold (`scale: 2.25` desktop / `1.95` mobile over `2.0s`) before fading (`1.05s`) as the invitation emerges.
+
+**Changed**
+- Restored `src/components/invitation/RoyalGate.tsx` to clean arch + doors + subtle warm `.gate-cinematic-glow` without sparkles.
+
+**Removed**
+- `.gate-threshold-light` SVG, `.gate-sparkles-svg`, and `.gate-sparkle` stars from `RoyalGate.tsx`, `GateOpeningIntro.tsx`, and `src/app/globals.css`.
+
+**Decisions**
+- Replaced starlight sparkles with a clean architectural camera-zoom through the parted palace doors into the invitation.
+
+**Files added**
+- None.
+
+**Files changed**
+- `src/components/invitation/RoyalGate.tsx`
+- `src/components/invitation/GateOpeningIntro.tsx`
+- `src/app/globals.css`
+- `03_PROGRESS_LOG.md`
+
+**Dependencies added/removed**
+- None.
+
+**Tests / build**
+- Command: `npx tsc --noEmit` -> Passed (exit code `0`).
+
+**Known issues / blockers**
+- Push to GitHub to update live Vercel deployment (`https://the-beginning-of-forever-five.vercel.app`).
+
+**Next**
+- Commit and push changes to GitHub (`git add . && git commit -m "Remove door sparkles & add zoom-through threshold transition" && git push`).
+
+**Approval:** Requested by user and implemented.
+
+### Entry 028 — Outer scroll-drawn portrait border, sparkling door-threshold light, and post-loader music playback
+
+**Date:** 29 December 2026  
+**Time:** 14:54 IST (UTC+05:30)  
+**Phase:** Phase 4 & Phase 5 — Door pacing, outer portrait mat border, threshold sparkles, and audio timing  
+**Status:** Implemented; `npx tsc --noEmit` passed.
+
+**Added**
+- `.hero-portrait-wrap` outer ivory mat (`padding: 14px`) around `.hero-illustration-frame` (`src/components/invitation/InvitationExperience.tsx`, `src/app/globals.css`) so `.hero-photo-border` (Sindoor Red & Antique Gold double frame + corner arcs) draws cleanly outside the couple illustration rather than over it.
+- `.gate-threshold-light` SVG inside `src/components/invitation/RoyalGate.tsx` (warm radial core, antique-gold light rays, and 7 twinkling 4-point starlight sparkles) that blooms behind the parting palace doors (`GateOpeningIntro.tsx`).
+- `primeMusic` in `src/components/invitation/InvitationExperience.tsx`: unlocks `<audio>` silently on initial seal/skip interaction (`onUserInteract={primeMusic}`) and starts `/audio/invitation-theme.mp3` only after the gate opening animation completes (`onMusicStart={startMusic}`).
+
+**Changed**
+- Slowed 3D palace door opening in `src/components/invitation/GateOpeningIntro.tsx` (`3.1s` `sine.inOut` door rotation, `2.2s` `.site-shell` emergence).
+- Updated `ScrollTrigger` target in `src/components/motion/InvitationMotion.ts` to `.hero-portrait-wrap` (`start: "top 95%"`, `end: "bottom 55%"`, `scrub: 1.2`).
+- Removed the static `border` and `::after` on `.hero-illustration-frame` in `src/app/globals.css` so only the scroll-drawn outer border frames the portrait.
+
+**Removed**
+- Static borders on `.hero-illustration-frame`.
+
+**Decisions**
+- Muted-priming `<audio>` inside the user's click/tap gesture ensures iOS Safari and Chrome allow `startMusic()` to play cleanly inside the GSAP `onComplete` callback after the heavy door foley finishes.
+
+**Files added**
+- None.
+
+**Files changed**
+- `src/components/invitation/RoyalGate.tsx`
+- `src/components/invitation/GateOpeningIntro.tsx`
+- `src/components/invitation/InvitationExperience.tsx`
+- `src/components/motion/InvitationMotion.ts`
+- `src/app/globals.css`
+- `03_PROGRESS_LOG.md`
+
+**Dependencies added/removed**
+- None.
+
+**Tests / build**
+- Command: `npx tsc --noEmit` -> Passed (exit code `0`).
+
+**Known issues / blockers**
+- Push to GitHub to update live Vercel deployment (`https://the-beginning-of-forever-five.vercel.app`).
+
+**Next**
+- Commit and push changes to GitHub (`git add . && git commit -m "Outer portrait border, threshold sparkles & post-loader music" && git push`).
+
+**Approval:** Requested by user and implemented.
+
+### Entry 027 — Fading petal-stream seal animation, synced door-opening foley, scroll-drawn portrait border, and mobile closing flower fix
+
+**Date:** 29 December 2026  
+**Time:** 14:38 IST (UTC+05:30)  
+**Phase:** Phase 4 & Phase 5 — Audio foley sync, seal petal dissolve, scroll border, and mobile closing fix  
+**Status:** Implemented; `npx tsc --noEmit` passed.
+
+**Added**
+- `public/audio/door-open.mp3`: Copied from `Ancient Heavy Door Opening – Deep Mechanical Sound Effect (Cinematic Foley).mp3`, preloaded in `GateOpeningIntro.tsx` and synced to play right as the palace doors begin rotating open (`"doors-=0.06"`).
+- `.seal-petals` (7 staggered SVG petals in `WaxSeal.tsx`) that unfurl in a flying stream across the screen as the wax seal fades out (`GateOpeningIntro.tsx`).
+- `.hero-photo-border` SVG double antique-gold frame inside `.hero-illustration-frame` (`InvitationExperience.tsx`), drawn simultaneously with scroll (`ScrollTrigger` `scrub: 1` in `InvitationMotion.ts`).
+
+**Changed**
+- Replaced square/red focus outline on `.palace-wax-seal:focus-visible` with a soft antique-gold glow in `src/app/globals.css`.
+- Fixed mobile `.closing-ornament` and `.closing-floral` (`<= 640px`): positioned `.closing-floral--left` statically centered above the closing text (hiding `.closing-floral--right` on phones) so bottom flowers never overlap text on any phone width.
+
+**Removed**
+- Crack/split wax halves animation from `WaxSeal.tsx` and `GateOpeningIntro.tsx`.
+
+**Decisions**
+- Synced `door-open.mp3` at `"doors-=0.06"` so the mechanical door sound aligns with the 2.0s 3D palace door swing, and cleaned up audio on Skip Intro or unmount.
+
+**Files added**
+- `public/audio/door-open.mp3`
+
+**Files changed**
+- `src/components/artwork/WaxSeal.tsx`
+- `src/components/invitation/GateOpeningIntro.tsx`
+- `src/components/invitation/InvitationExperience.tsx`
+- `src/components/motion/InvitationMotion.ts`
+- `src/app/globals.css`
+- `03_PROGRESS_LOG.md`
+
+**Dependencies added/removed**
+- None.
+
+**Tests / build**
+- Command: `npx tsc --noEmit` -> Passed (exit code `0`).
+
+**Known issues / blockers**
+- Push to GitHub to update live Vercel deployment (`https://the-beginning-of-forever-five.vercel.app`).
+
+**Next**
+- Commit and push changes to GitHub (`git add . && git commit -m "Add petal seal dissolve, door foley, scroll border & mobile closing fix" && git push`).
+
+**Approval:** Requested by user and implemented.
+
 ### Entry 026 — Bespoke Mughal lotus & jasmine floral artwork with scroll-triggered bloom animation
 
 **Date:** 29 December 2026  
