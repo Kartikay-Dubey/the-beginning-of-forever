@@ -131,12 +131,13 @@ export function playHeroReveal(scope: HTMLElement | null) {
 
     tl.fromTo(
       heroItems,
-      { autoAlpha: 0, y: 20 },
+      { autoAlpha: 0, y: 24 },
       {
         autoAlpha: 1,
         y: 0,
-        duration: 0.78,
-        stagger: motionSettings.staggerStep,
+        duration: 1.05,
+        stagger: 0.14,
+        ease: "power2.out",
         clearProps: "transform,opacity,visibility",
       },
       0,
@@ -148,12 +149,12 @@ export function playHeroReveal(scope: HTMLElement | null) {
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 0.65,
+          duration: 0.9,
           transformOrigin: "left center",
           ease: "power2.out",
           clearProps: "transform",
         },
-        0.42,
+        0.55,
       );
     }
 
@@ -162,12 +163,12 @@ export function playHeroReveal(scope: HTMLElement | null) {
         archPaths,
         {
           strokeDashoffset: 0,
-          duration: 1.15,
-          stagger: 0.05,
+          duration: 1.6,
+          stagger: 0.08,
           ease: "power2.inOut",
           clearProps: "strokeDasharray,strokeDashoffset",
         },
-        0.18,
+        0.25,
       );
     }
 
@@ -176,27 +177,27 @@ export function playHeroReveal(scope: HTMLElement | null) {
         heroSprigPaths,
         {
           strokeDashoffset: 0,
-          duration: 0.9,
-          stagger: 0.04,
+          duration: 1.3,
+          stagger: 0.06,
           ease: "power2.out",
           clearProps: "strokeDasharray,strokeDashoffset",
         },
-        0.45,
+        0.6,
       );
     }
 
     if (illustrationFrame) {
       tl.fromTo(
         illustrationFrame,
-        { clipPath: "inset(100% 0% 0% 0%)", autoAlpha: 0.35 },
+        { clipPath: "inset(100% 0% 0% 0%)", autoAlpha: 0.25 },
         {
           clipPath: "inset(0% 0% 0% 0%)",
           autoAlpha: 1,
-          duration: 1.1,
-          ease: "power3.inOut",
+          duration: 1.55,
+          ease: "power2.inOut",
           clearProps: "clipPath,opacity,visibility",
         },
-        0.28,
+        0.35,
       );
     }
 
@@ -206,25 +207,25 @@ export function playHeroReveal(scope: HTMLElement | null) {
         { scale: 1.1 },
         {
           scale: 1,
-          duration: 1.45,
-          ease: "power3.out",
+          duration: 2.0,
+          ease: "power2.out",
           clearProps: "transform",
         },
-        0.28,
+        0.35,
       );
     }
 
     if (caption) {
       tl.fromTo(
         caption,
-        { autoAlpha: 0, y: 10 },
+        { autoAlpha: 0, y: 12 },
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.65,
+          duration: 0.9,
           clearProps: "transform,opacity,visibility",
         },
-        0.78,
+        1.1,
       );
     }
   }, scope);
@@ -287,6 +288,16 @@ export function setupGateParallax(overlay: HTMLElement | null) {
   const lamps = overlay.querySelectorAll<HTMLElement>(".gate-stage-flank");
   if (!gate) return;
 
+  const diyaFlicker = gsap.to(overlay.querySelectorAll(".gate-diya-lamp circle[fill*='diya-aura']"), {
+    scale: 1.14,
+    opacity: 0.85,
+    transformOrigin: "50% 50%",
+    duration: 2.4,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut",
+  });
+
   const gateX = gsap.quickTo(gate, "x", { duration: 0.75, ease: "power3.out" });
   const gateY = gsap.quickTo(gate, "y", { duration: 0.75, ease: "power3.out" });
   const garX = garlands ? gsap.quickTo(garlands, "x", { duration: 0.85, ease: "power3.out" }) : null;
@@ -324,6 +335,7 @@ export function setupGateParallax(overlay: HTMLElement | null) {
   overlay.addEventListener("pointerleave", onLeave);
 
   return () => {
+    diyaFlicker.kill();
     overlay.removeEventListener("pointermove", onMove);
     overlay.removeEventListener("pointerleave", onLeave);
   };

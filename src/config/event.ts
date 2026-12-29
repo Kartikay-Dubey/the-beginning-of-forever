@@ -13,7 +13,7 @@ export const event = {
   venue: {
     name: "Bikaner Express Hotel",
     address: "Bikaner Express Hotel, Awas Vikas Colony, Mainpuri",
-    time: "7 PM onwards",
+    time: "12 PM onwards",
     city: "Mainpuri",
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Bikaner+Express+Hotel,+Awas+Vikas+Colony,+Mainpuri",
@@ -30,5 +30,5 @@ export const event = {
   },
 } as const;
 
-export const eventDate = new Date(`${event.date.iso}T19:00:00`);
+export const eventDate = new Date(`${event.date.iso}T12:00:00`);
 export const weekday = new Intl.DateTimeFormat("en", { weekday: "long" }).format(eventDate);

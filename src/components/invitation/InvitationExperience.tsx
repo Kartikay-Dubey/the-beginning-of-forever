@@ -166,7 +166,7 @@ export function InvitationExperience() {
           </div>
           <div className="event-facts">
             <div className="event-fact event-fact--date"><span className="fact-label">The day</span><strong>{weekday}</strong><span>{event.date.display}</span></div>
-            <div className="event-fact"><span className="fact-label">The hour</span><strong>{event.venue.time}</strong><span>Evening celebration</span></div>
+            <div className="event-fact"><span className="fact-label">The hour</span><strong>{event.venue.time}</strong><span>Ceremony &amp; celebration</span></div>
             <div className="event-fact"><span className="fact-label">The place</span><strong>{event.venue.name}</strong><span>{event.venue.city}</span></div>
             <div className="event-address"><MapPin size={17} strokeWidth={1.5}/><span>{event.venue.address}</span></div>
           </div>

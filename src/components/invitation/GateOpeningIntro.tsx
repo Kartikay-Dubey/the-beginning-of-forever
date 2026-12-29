@@ -107,36 +107,36 @@ export function GateOpeningIntro({
     setGateState("SEAL_PRESSED");
 
     const tl = gsap.timeline({
-      defaults: { ease: "power3.inOut" },
+      defaults: { ease: "power2.inOut" },
       onComplete: () => {
         setGateState("OPENED");
       },
     });
     timelineRef.current = tl;
 
-    // Phase 1: Wax seal press & hairline crack
-    tl.to(seal, { scale: 0.91, duration: 0.18, ease: "power2.inOut" });
+    // Phase 1: Wax seal press & unhurried hairline crack
+    tl.to(seal, { scale: 0.9, duration: 0.28, ease: "power2.inOut" });
     if (crackPath) {
-      tl.to(crackPath, { strokeDashoffset: 0, duration: 0.22, ease: "power2.out" }, "<0.06");
+      tl.to(crackPath, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }, "<0.08");
     }
 
     // Phase 2: Seal separates gracefully + subtle gate tension response
     tl.call(() => setGateState("SEAL_RELEASED"))
-      .to(seal, { scale: 1, duration: 0.14, ease: "power2.out" })
-      .to(sealMonogram, { autoAlpha: 0, scale: 0.85, duration: 0.2 }, "release")
-      .to(sealLeftHalf, { x: -16, y: 6, rotate: -10, autoAlpha: 0, duration: 0.42, ease: "power2.in" }, "release")
-      .to(sealRightHalf, { x: 16, y: 6, rotate: 10, autoAlpha: 0, duration: 0.42, ease: "power2.in" }, "release")
-      .to(gateText, { autoAlpha: 0, y: 8, duration: 0.35, ease: "power2.in" }, "release+=0.05")
-      .to(gate, { scale: 1.015, duration: 0.24, ease: "power2.out" }, "release+=0.15");
+      .to(seal, { scale: 1, duration: 0.22, ease: "power2.out" })
+      .to(sealMonogram, { autoAlpha: 0, scale: 0.85, duration: 0.34 }, "release")
+      .to(sealLeftHalf, { x: -20, y: 8, rotate: -12, autoAlpha: 0, duration: 0.62, ease: "power2.inOut" }, "release")
+      .to(sealRightHalf, { x: 20, y: 8, rotate: 12, autoAlpha: 0, duration: 0.62, ease: "power2.inOut" }, "release")
+      .to(gateText, { autoAlpha: 0, y: 10, duration: 0.52, ease: "power2.inOut" }, "release+=0.08")
+      .to(gate, { scale: 1.015, duration: 0.36, ease: "power2.out" }, "release+=0.2");
 
-    // Phase 3 & 4: Both palace doors rotate outward on their hinges in 3D
+    // Phase 3 & 4: Both palace doors swing open smoothly in 3D
     tl.call(() => setGateState("OPENING"))
       .to(
         leftDoor,
         {
           rotationY: isMobile ? -92 : -104,
-          duration: 1.15,
-          ease: "power3.inOut",
+          duration: 1.95,
+          ease: "power2.inOut",
           transformOrigin: "0% 50%",
         },
         "doors",
@@ -145,8 +145,8 @@ export function GateOpeningIntro({
         rightDoor,
         {
           rotationY: isMobile ? 92 : 104,
-          duration: 1.15,
-          ease: "power3.inOut",
+          duration: 1.95,
+          ease: "power2.inOut",
           transformOrigin: "100% 50%",
         },
         "doors",
@@ -162,7 +162,7 @@ export function GateOpeningIntro({
         }
       },
       undefined,
-      "doors+=0.38",
+      "doors+=0.65",
     );
 
     if (shellRef.current) {
@@ -171,11 +171,11 @@ export function GateOpeningIntro({
         {
           opacity: 1,
           scale: 1,
-          duration: 1.05,
-          ease: "power3.out",
+          duration: 1.65,
+          ease: "power2.out",
           clearProps: "transform,opacity",
         },
-        "doors+=0.38",
+        "doors+=0.65",
       );
     }
 
@@ -184,19 +184,19 @@ export function GateOpeningIntro({
       {
         scale: isMobile ? 1.08 : 1.14,
         autoAlpha: 0,
-        duration: 0.72,
+        duration: 1.1,
         ease: "power2.inOut",
       },
-      "doors+=0.55",
+      "doors+=1.05",
     ).to(
       overlay,
       {
         autoAlpha: 0,
-        duration: 0.55,
+        duration: 0.95,
         ease: "power2.inOut",
         pointerEvents: "none",
       },
-      "doors+=0.68",
+      "doors+=1.2",
     );
   }, [gateState, onUserInteract, shouldReduceMotion, finishImmediately, shellRef, onOpened]);
 

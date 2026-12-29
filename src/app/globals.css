@@ -235,7 +235,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .hero-meta-strip { width: 100%; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; padding: 14px 0; text-align: center; }
   .hero-actions { margin-top: 18px; gap: 10px 14px; justify-content: center; width: 100%; }
   .hero-rsvp-cta, .hero-action-link { min-height: 44px; }
-  .hero-art { position: static; width: min(100%, 300px); height: auto; margin: 0 auto; opacity: 1; padding: 14px 12px 0; overflow: hidden; }
+  .hero-art { position: relative; width: min(100%, 300px); height: auto; margin: 0 auto; opacity: 1; padding: 14px 12px 0; overflow: hidden; }
   .hero-arch-frame { height: calc(100% - 28px); opacity: .45; }
   .hero-garlands { inset: 4px 16px auto; }
   .hero-garland { width: 18px; }

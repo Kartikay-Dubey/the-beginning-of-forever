@@ -84,6 +84,53 @@ already been installed.
 
 ## Entries
 
+### Entry 024 — Time updated to 12 PM onwards, mobile arch anchor fix, and unhurried animation pacing
+
+**Date:** 29 December 2026  
+**Time:** 08:25 IST (UTC+05:30)  
+**Phase:** Phase 4 & Phase 5 — Event time update, mobile arch anchor fix, and animation pacing  
+**Status:** Implemented; `npx tsc --noEmit` passed.
+
+**Added**
+- Gentle breathing glow animation on `PalaceDiyaLamp` flame aura in `setupGateParallax` (`src/components/motion/InvitationMotion.ts`).
+
+**Changed**
+- Updated ceremony time to `12 PM onwards` (`T12:00:00` in `src/config/event.ts`, `12:00–16:00` IST in `src/lib/calendar.ts`, and `Ceremony & celebration` label in `src/components/invitation/InvitationExperience.tsx`).
+- Fixed mobile `.hero-art` from `position: static` to `position: relative` in `src/app/globals.css` so `.hero-arch-frame` anchors directly around the couple portrait instead of bleeding upward behind `TIME` / `VENUE` / `SAVE THE DATE`.
+- Slowed and refined entrance/fade pacing across `GateOpeningIntro.tsx` (1.95s 3D palace door swing, 1.65s invitation reveal, 1.1s gate fade-out) and `playHeroReveal` in `InvitationMotion.ts` (1.05s hero text stagger, 1.55s illustration curtain reveal, 2.0s image settle, 1.6s arch stroke-draw).
+
+**Removed**
+- `position: static` on mobile `.hero-art`.
+
+**Decisions**
+- Paced the gate opening and hero reveal unhurriedly so guests can appreciate the wax seal crack, 3D haveli door rotation, and silk-curtain illustration reveal.
+
+**Files added**
+- None.
+
+**Files changed**
+- `src/config/event.ts`
+- `src/lib/calendar.ts`
+- `src/components/invitation/InvitationExperience.tsx`
+- `src/components/invitation/GateOpeningIntro.tsx`
+- `src/components/motion/InvitationMotion.ts`
+- `src/app/globals.css`
+- `03_PROGRESS_LOG.md`
+
+**Dependencies added/removed**
+- None.
+
+**Tests / build**
+- Command: `npx tsc --noEmit` -> Passed (exit code `0`).
+
+**Known issues / blockers**
+- Push to GitHub to update live Vercel deployment (`https://the-beginning-of-forever-five.vercel.app`).
+
+**Next**
+- Commit and push changes to GitHub (`git add . && git commit -m "Update time to 12 PM, fix mobile arch & pace animations" && git push`).
+
+**Approval:** Requested by user and implemented.
+
 ### Entry 023 — Unified centered mobile text alignment across Hero, Invitation Message, and Event Details
 
 **Date:** 29 December 2026  
