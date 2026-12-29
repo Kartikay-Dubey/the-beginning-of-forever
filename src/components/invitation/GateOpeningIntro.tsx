@@ -89,6 +89,7 @@ export function GateOpeningIntro({
     const sealLeftHalf = seal.querySelector(".wax-seal-half--left");
     const sealRightHalf = seal.querySelector(".wax-seal-half--right");
     const sealMonogram = seal.querySelector(".wax-seal-monogram");
+    const gateGlow = gate.querySelector(".gate-cinematic-glow");
     const gateText = overlay.querySelectorAll(".gate-prompt, .gate-stage-decor");
 
     if (crackPath) {
@@ -101,7 +102,7 @@ export function GateOpeningIntro({
     }
 
     if (shellRef.current) {
-      gsap.set(shellRef.current, { opacity: 0.25, scale: 0.97, transformOrigin: "50% 35%" });
+      gsap.set(shellRef.current, { opacity: 0.15, scale: 0.93, transformOrigin: "50% 35%" });
     }
 
     setGateState("SEAL_PRESSED");
@@ -129,13 +130,13 @@ export function GateOpeningIntro({
       .to(gateText, { autoAlpha: 0, y: 10, duration: 0.52, ease: "power2.inOut" }, "release+=0.08")
       .to(gate, { scale: 1.015, duration: 0.36, ease: "power2.out" }, "release+=0.2");
 
-    // Phase 3 & 4: Both palace doors swing open smoothly in 3D
+    // Phase 3 & 4: Both palace doors swing open smoothly in 3D + warm threshold light blooms
     tl.call(() => setGateState("OPENING"))
       .to(
         leftDoor,
         {
-          rotationY: isMobile ? -92 : -104,
-          duration: 1.95,
+          rotationY: isMobile ? -95 : -106,
+          duration: 2.0,
           ease: "power2.inOut",
           transformOrigin: "0% 50%",
         },
@@ -144,15 +145,24 @@ export function GateOpeningIntro({
       .to(
         rightDoor,
         {
-          rotationY: isMobile ? 92 : 104,
-          duration: 1.95,
+          rotationY: isMobile ? 95 : 106,
+          duration: 2.0,
           ease: "power2.inOut",
           transformOrigin: "100% 50%",
         },
         "doors",
       );
 
-    // Phase 5 & 6: Gates move out as existing invitation gradually reveals behind them
+    if (gateGlow) {
+      tl.fromTo(
+        gateGlow,
+        { autoAlpha: 0, scale: 0.72 },
+        { autoAlpha: 1, scale: 1.15, duration: 1.5, ease: "power2.out" },
+        "doors+=0.25",
+      );
+    }
+
+    // Phase 5 & 6: Camera glides through the open threshold as invitation emerges
     tl.call(
       () => {
         setGateState("REVEALING");
@@ -162,7 +172,7 @@ export function GateOpeningIntro({
         }
       },
       undefined,
-      "doors+=0.65",
+      "doors+=0.7",
     );
 
     if (shellRef.current) {
@@ -171,20 +181,20 @@ export function GateOpeningIntro({
         {
           opacity: 1,
           scale: 1,
-          duration: 1.65,
+          duration: 1.75,
           ease: "power2.out",
           clearProps: "transform,opacity",
         },
-        "doors+=0.65",
+        "doors+=0.7",
       );
     }
 
     tl.to(
       gate,
       {
-        scale: isMobile ? 1.08 : 1.14,
+        scale: isMobile ? 1.16 : 1.24,
         autoAlpha: 0,
-        duration: 1.1,
+        duration: 1.25,
         ease: "power2.inOut",
       },
       "doors+=1.05",
@@ -192,11 +202,11 @@ export function GateOpeningIntro({
       overlay,
       {
         autoAlpha: 0,
-        duration: 0.95,
+        duration: 1.0,
         ease: "power2.inOut",
         pointerEvents: "none",
       },
-      "doors+=1.2",
+      "doors+=1.25",
     );
   }, [gateState, onUserInteract, shouldReduceMotion, finishImmediately, shellRef, onOpened]);
 

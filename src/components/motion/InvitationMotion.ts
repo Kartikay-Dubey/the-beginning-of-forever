@@ -368,7 +368,12 @@ export function setupScrollScenes(scope: HTMLElement | null) {
     const messageSection = scope.querySelector("#invitation");
     if (messageSection) {
       const dividerPaths = prepareSvgDraw(messageSection.querySelectorAll(".divider svg path"));
-      const msgSprigPaths = prepareSvgDraw(messageSection.querySelectorAll(".message-mark .floral-sprig path"));
+      const msgFloral = messageSection.querySelector(".message-floral");
+      const bgArchPaths = prepareSvgDraw(messageSection.querySelectorAll(".invitation-bg-arch path"));
+      const msgCornerPaths = prepareSvgDraw(messageSection.querySelectorAll(".invitation-corner path"));
+      if (msgFloral) {
+        gsap.set(msgFloral, { autoAlpha: 0, scale: 0.84, y: 18, rotate: -6 });
+      }
       const msgTl = gsap.timeline({
         scrollTrigger: {
           trigger: messageSection,
@@ -380,13 +385,13 @@ export function setupScrollScenes(scope: HTMLElement | null) {
 
       msgTl
         .fromTo(
-          messageSection.querySelectorAll(".message-mark > *, .message-copy > *:not(.divider)"),
-          { autoAlpha: 0, y: 18 },
+          messageSection.querySelectorAll(".message-mark > span, .message-copy > *:not(.divider)"),
+          { autoAlpha: 0, y: 20 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.7,
-            stagger: 0.09,
+            duration: 0.9,
+            stagger: 0.12,
             clearProps: "transform,opacity,visibility",
           },
           0,
@@ -394,22 +399,54 @@ export function setupScrollScenes(scope: HTMLElement | null) {
         .fromTo(
           messageSection.querySelectorAll(".divider span"),
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.6, transformOrigin: "center", clearProps: "transform" },
-          0.25,
+          { scaleX: 1, duration: 0.8, transformOrigin: "center", clearProps: "transform" },
+          0.3,
         );
 
-      if (dividerPaths.length) {
+      if (msgFloral) {
         msgTl.to(
-          dividerPaths,
-          { strokeDashoffset: 0, duration: 0.7, clearProps: "strokeDasharray,strokeDashoffset" },
+          msgFloral,
+          {
+            autoAlpha: 1,
+            scale: 1,
+            y: 0,
+            rotate: 0,
+            duration: 1.25,
+            ease: "power2.out",
+            onComplete: () => {
+              gsap.to(msgFloral, {
+                rotate: 2.2,
+                y: -3,
+                duration: 4.5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+              });
+            },
+          },
           0.25,
         );
       }
-      if (msgSprigPaths.length) {
+
+      if (bgArchPaths.length) {
         msgTl.to(
-          msgSprigPaths,
-          { strokeDashoffset: 0, duration: 0.9, stagger: 0.05, clearProps: "strokeDasharray,strokeDashoffset" },
-          0.2,
+          bgArchPaths,
+          { strokeDashoffset: 0, duration: 1.8, stagger: 0.06, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset" },
+          0.1,
+        );
+      }
+      if (msgCornerPaths.length) {
+        msgTl.to(
+          msgCornerPaths,
+          { strokeDashoffset: 0, duration: 1.1, stagger: 0.04, clearProps: "strokeDasharray,strokeDashoffset" },
+          0.25,
+        );
+      }
+      if (dividerPaths.length) {
+        msgTl.to(
+          dividerPaths,
+          { strokeDashoffset: 0, duration: 0.85, clearProps: "strokeDasharray,strokeDashoffset" },
+          0.3,
         );
       }
     }
@@ -525,7 +562,10 @@ export function setupScrollScenes(scope: HTMLElement | null) {
     // Scene 06: Closing
     const closingSection = scope.querySelector(".closing-section");
     if (closingSection) {
-      const closingSprigPaths = prepareSvgDraw(closingSection.querySelectorAll(".closing-ornament .floral-sprig path"));
+      const closingFlorals = closingSection.querySelectorAll(".closing-floral");
+      if (closingFlorals.length) {
+        gsap.set(closingFlorals, { autoAlpha: 0, scale: 0.86, y: 18 });
+      }
       const closingTl = gsap.timeline({
         scrollTrigger: {
           trigger: closingSection,
@@ -542,8 +582,8 @@ export function setupScrollScenes(scope: HTMLElement | null) {
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.7,
-            stagger: 0.09,
+            duration: 0.85,
+            stagger: 0.1,
             clearProps: "transform,opacity,visibility",
           },
           0,
@@ -551,14 +591,21 @@ export function setupScrollScenes(scope: HTMLElement | null) {
         .fromTo(
           closingSection.querySelectorAll(".closing-rule i"),
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.65, transformOrigin: "center", clearProps: "transform" },
+          { scaleX: 1, duration: 0.75, transformOrigin: "center", clearProps: "transform" },
           0.25,
         );
 
-      if (closingSprigPaths.length) {
+      if (closingFlorals.length) {
         closingTl.to(
-          closingSprigPaths,
-          { strokeDashoffset: 0, duration: 0.9, stagger: 0.04, clearProps: "strokeDasharray,strokeDashoffset" },
+          closingFlorals,
+          {
+            autoAlpha: 0.82,
+            scale: 1,
+            y: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power2.out",
+          },
           0.2,
         );
       }

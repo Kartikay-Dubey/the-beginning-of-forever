@@ -63,7 +63,16 @@ export const WaxSeal = forwardRef<HTMLButtonElement, WaxSealProps>(function WaxS
         />
       </svg>
       <span className="wax-seal-monogram" aria-hidden="true">
-        K <i>×</i> S
+        K
+        <svg className="wax-seal-heart" viewBox="0 0 16 15" fill="none" aria-hidden="true">
+          <path
+            d="M8 13.6C3.6 10.5 1.2 7.9 1.2 4.9 1.2 2.8 2.8 1.2 4.8 1.2c1.2 0 2.3.6 3.2 1.7.9-1.1 2-1.7 3.2-1.7 2 0 3.6 1.6 3.6 3.7 0 3-2.4 5.6-6.8 8.7Z"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinejoin="round"
+          />
+        </svg>
+        S
       </span>
     </button>
   );

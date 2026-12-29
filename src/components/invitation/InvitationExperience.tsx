@@ -100,24 +100,19 @@ export function InvitationExperience() {
           <p className="eyebrow">A promise, a beginning, a lifetime</p>
           <h1 id="hero-title" tabIndex={-1}>The Beginning<br/><em>of Forever</em></h1>
           <div className="hero-names">
-            <span className="hero-name hero-name--groom">{event.couple.groom}</span>
-            <span className="hero-name-pair">
-              <span className="hero-ampersand" aria-hidden="true">&amp;</span>
-              <span className="hero-name hero-name--bride">{event.couple.bride}</span>
-            </span>
+            <span className="hero-name">{event.couple.groom}</span>
+            <span className="hero-ampersand" aria-hidden="true">&amp;</span>
+            <span className="hero-name">{event.couple.bride}</span>
           </div>
-          <p className="event-kind">
-            <span>{event.type}</span>
-            <span className="event-kind-rule" aria-hidden="true"/>
-          </p>
+          <p className="event-kind">{event.type}</p>
           <p className="hero-date">{weekday}, {event.date.display}</p>
           <div className="hero-meta-strip">
             <div><span className="hero-meta-label">Time</span><strong>{event.venue.time}</strong></div>
             <div><span className="hero-meta-label">Venue</span><strong>{event.venue.name}, {event.venue.city}</strong></div>
           </div>
           <div className="hero-actions">
-            <motion.button className="hero-rsvp-cta" type="button" onClick={downloadCalendarEvent} whileHover={shouldReduceMotion ? undefined : { y: -1 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }} transition={motionSettings.uiTransition}><CalendarDays size={15}/> Save the date</motion.button>
-            <a className="hero-action-link" href={event.venue.mapUrl} target="_blank" rel="noopener noreferrer"><MapPin size={15}/> Open location</a>
+            <motion.button className="hero-rsvp-cta" type="button" onClick={downloadCalendarEvent} whileHover={shouldReduceMotion ? undefined : { y: -2 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }} transition={motionSettings.uiTransition}><CalendarDays size={15}/> Save the date</motion.button>
+            <motion.a className="hero-action-link" href={event.venue.mapUrl} target="_blank" rel="noopener noreferrer" whileHover={shouldReduceMotion ? undefined : { y: -1 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }} transition={motionSettings.uiTransition}><MapPin size={15}/> Open location</motion.a>
           </div>
         </div>
         <div className="hero-art" ref={heroArtRef}>
@@ -141,9 +136,22 @@ export function InvitationExperience() {
       </section>
 
       <section className="invitation-section section-wrap" id="invitation">
+        <OrnamentalArch className="invitation-bg-arch"/>
+        <MiniatureCorner className="invitation-corner invitation-corner--bl"/>
+        <MiniatureCorner className="invitation-corner invitation-corner--br"/>
         <SectionTransitionOrnament className="section-ornament--top"/>
         <div className="invitation-layout">
-          <div className="message-mark"><span>To our</span><span>dear ones</span><FloralSprig/></div>
+          <div className="message-mark">
+            <span>To our</span>
+            <span>dear ones</span>
+            <Image
+              src="/illustrations/mughal-floral-lotus.jpg"
+              alt=""
+              width={180}
+              height={180}
+              className="floral-illustration message-floral"
+            />
+          </div>
           <div className="message-copy">
             <p className="section-overline">A note from the families</p>
             <p className="invitation-en">{event.copy.invitationEn}</p>
@@ -180,7 +188,10 @@ export function InvitationExperience() {
       </section>
 
       <footer className="closing-section">
-        <div className="closing-ornament" aria-hidden="true"><FloralSprig/><FloralSprig/></div>
+        <div className="closing-ornament" aria-hidden="true">
+          <Image src="/illustrations/mughal-floral-lotus.jpg" alt="" width={160} height={160} className="floral-illustration closing-floral closing-floral--left" />
+          <Image src="/illustrations/mughal-floral-lotus.jpg" alt="" width={160} height={160} className="floral-illustration closing-floral closing-floral--right" />
+        </div>
         <p className="section-overline">Until we celebrate together</p>
         <p className="closing-en">{event.copy.closingEn}</p>
         <p className="closing-hi" lang="hi">{event.copy.closingHi}</p>

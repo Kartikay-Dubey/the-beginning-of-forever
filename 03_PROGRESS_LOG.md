@@ -84,6 +84,99 @@ already been installed.
 
 ## Entries
 
+### Entry 026 — Bespoke Mughal lotus & jasmine floral artwork with scroll-triggered bloom animation
+
+**Date:** 29 December 2026  
+**Time:** 08:48 IST (UTC+05:30)  
+**Phase:** Phase 4 & Phase 5 — Custom floral illustration & dynamic scroll-triggered bloom  
+**Status:** Implemented; `npx tsc --noEmit` passed.
+
+**Added**
+- `public/illustrations/mughal-floral-lotus.jpg`: Bespoke Indian Mughal miniature ink-and-gouache botanical illustration of blooming pink-red lotus flowers, white jasmine buds, sage-forest green leaves, and antique-gold tendrils on warm-ivory paper.
+- Scroll-triggered bloom animation in `src/components/motion/InvitationMotion.ts`: `.message-floral` and `.closing-floral` stay hidden (`autoAlpha: 0, scale: 0.84, y: 18`) until the user scrolls to their section (`ScrollTrigger` `start: "top 78%"` / `"top 84%"`), then bloom smoothly (`1.25s`) with a gentle `sine.inOut` sway.
+
+**Changed**
+- Replaced simple linework `FloralSprig` in `.message-mark` and `.closing-ornament` (`src/components/invitation/InvitationExperience.tsx`) with the bespoke `mughal-floral-lotus.jpg` rendered via `next/image` with `mix-blend-mode: multiply` in `src/app/globals.css` so it blends seamlessly onto the warm-ivory stationery.
+
+**Removed**
+- Simple linework `FloralSprig` in Section 2 (`#invitation`) and `.closing-section`.
+
+**Decisions**
+- Generated custom licensed artwork in the exact project palette instead of third-party stock graphics, and gated visibility strictly on GSAP `ScrollTrigger` entry so florals appear dynamically only when scrolled into view.
+
+**Files added**
+- `public/illustrations/mughal-floral-lotus.jpg`
+
+**Files changed**
+- `src/components/invitation/InvitationExperience.tsx`
+- `src/components/motion/InvitationMotion.ts`
+- `src/app/globals.css`
+- `03_PROGRESS_LOG.md`
+
+**Dependencies added/removed**
+- None.
+
+**Tests / build**
+- Command: `npx tsc --noEmit` -> Passed (exit code `0`).
+
+**Known issues / blockers**
+- Push to GitHub to update live Vercel deployment (`https://the-beginning-of-forever-five.vercel.app`).
+
+**Next**
+- Commit and push changes to GitHub (`git add . && git commit -m "Add Mughal lotus floral artwork with scroll bloom" && git push`).
+
+**Approval:** Requested by user and implemented.
+
+### Entry 025 — Outline heart wax seal, cinematic threshold glow, inline names, clean ceremony label, and Section 2 arch outline
+
+**Date:** 29 December 2026  
+**Time:** 08:42 IST (UTC+05:30)  
+**Phase:** Phase 4 & Phase 5 — Final visual, typographic, and cinematic entrance polish  
+**Status:** Implemented; `npx tsc --noEmit` passed.
+
+**Added**
+- Delicate antique-gold outline heart SVG (`.wax-seal-heart`) replacing `×` inside `WaxSeal.tsx` (`K ♡ S`).
+- `.gate-cinematic-glow` warm radial threshold light inside `RoyalGate.tsx` that blooms as the palace doors swing open (`±106deg` desktop, `±95deg` mobile) while the camera glides through (`scale: 1 -> 1.24`).
+- Watermarked `OrnamentalArch` (`.invitation-bg-arch`) and `MiniatureCorner` filigree (`.invitation-corner--bl/br`) in Section 2 (`#invitation`), animated via GSAP `strokeDashoffset` line-drawing on scroll.
+- `motion.a` hover/tap feedback on `.hero-action-link`.
+
+**Changed**
+- Placed `Kratarth & Shreya` on a balanced single horizontal line (`flex-wrap: nowrap`, `clamp(32px, 3.2vw, 44px)` desktop / `clamp(27px, 7.2vw, 35px)` mobile) to eliminate empty space on desktop and mobile.
+- Removed `.event-kind-rule` trailing dash line from `THE ENGAGEMENT CEREMONY`.
+
+**Removed**
+- `×` character in `WaxSeal.tsx` (replaced by outline heart SVG).
+- `.event-kind-rule` dash line after `THE ENGAGEMENT CEREMONY`.
+
+**Decisions**
+- Kept Section 2's background arch subtle (`opacity: 0.16` desktop / `0.14` mobile) so it enriches the space without reducing bilingual text contrast.
+
+**Files added**
+- None.
+
+**Files changed**
+- `src/components/artwork/WaxSeal.tsx`
+- `src/components/invitation/RoyalGate.tsx`
+- `src/components/invitation/GateOpeningIntro.tsx`
+- `src/components/invitation/InvitationExperience.tsx`
+- `src/components/motion/InvitationMotion.ts`
+- `src/app/globals.css`
+- `03_PROGRESS_LOG.md`
+
+**Dependencies added/removed**
+- None.
+
+**Tests / build**
+- Command: `npx tsc --noEmit` -> Passed (exit code `0`).
+
+**Known issues / blockers**
+- Push to GitHub to update live Vercel deployment (`https://the-beginning-of-forever-five.vercel.app`).
+
+**Next**
+- Commit and push changes to GitHub (`git add . && git commit -m "Polish seal heart, cinematic gate, inline names & section 2 outlines" && git push`).
+
+**Approval:** Requested by user and implemented.
+
 ### Entry 024 — Time updated to 12 PM onwards, mobile arch anchor fix, and unhurried animation pacing
 
 **Date:** 29 December 2026  

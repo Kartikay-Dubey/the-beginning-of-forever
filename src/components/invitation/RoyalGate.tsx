@@ -17,6 +17,7 @@ export const RoyalGate = forwardRef<HTMLDivElement, RoyalGateProps>(function Roy
 ) {
   return (
     <div ref={ref} className="royal-gate">
+      <div className="gate-cinematic-glow" aria-hidden="true" />
       <GateArchSurround />
       <div className="royal-gate-doors">
         <GatePanel ref={leftPanelRef} side="left" />
